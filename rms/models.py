@@ -50,3 +50,7 @@ class Order(models.Model):
     total_price = models.DecimalField(null=True,blank=True)
     status = models.CharField(max_length=2, choices=status_CHOICES, default='P')
     payment_status = models.CharField(max_length=2, choices=payment_CHOICES, default = 'P')
+
+class OrderItem(models.Model):
+   order = models.ForeignKey(Order, on_delete=models.PROTECT)
+   menu = models.ForeignKey(Menu, on_delete=models.PROTECT)
