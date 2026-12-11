@@ -13,6 +13,16 @@ admin.site.register(Menu, MenuAdmin)
 admin.site.register(Table)
 admin.site.register(Inventory)
 
+class TableAdmin(admin.ModelAdmin):
+    list_display = ('name', 'is_available', 'reservation')
+    list_filter = ('is_available')
+admin.site.register(Table, TableAdmin)
+
+class InventoryAdmin(admin.ModelAdmin):
+    list_display = ('name', 'stock')
+    search_fields = ('name',)
+admin.site.register(Inventory, InventoryAdmin)
+
 class OrderItemInline(admin.TabularInline):
     model = OrderItem
     extra = 0
