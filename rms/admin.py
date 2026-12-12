@@ -10,12 +10,12 @@ class MenuAdmin(admin.ModelAdmin):
     list_filter = ('category__name',)
 admin.site.register(Menu, MenuAdmin)
 
-admin.site.register(Table)
-admin.site.register(Inventory)
+# admin.site.register(Table)
+# admin.site.register(Inventory)
 
 class TableAdmin(admin.ModelAdmin):
     list_display = ('name', 'is_available', 'reservation')
-    list_filter = ('is_available')
+    list_filter = ('is_available',)
 admin.site.register(Table, TableAdmin)
 
 class InventoryAdmin(admin.ModelAdmin):
