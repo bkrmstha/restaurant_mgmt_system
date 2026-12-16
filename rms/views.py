@@ -8,47 +8,63 @@ from .serializers import CategorySerializer
 
 # Create your views here.
 
-# ViewSet
-from rest_framework.viewsets import ViewSet
+# ModelViewSet
+from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
+#ReadOnlyModelViewSet le read and retrieve action matra provide garchha
 
-class CategoryViewSet(ViewSet):
-    def list(self, request):
-        queryset = Category.objects.all()
-        serializer = CategorySerializer(queryset, many=True)
-        return Response(serializer.data)
+class CategoryModelViewSet(ReadOnlyModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
 
-    def create(self, request):
-        serializer = CategorySerializer(data = request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data)
-
-    def retrieve(self, request, pk):
-        category = Category.objects.get(pk=pk)
-        serializer = CategorySerializer(category)
-        return Response(serializer.data)
-
-    def update(self, request, pk):
-        category = Category.objects.get(pk = pk)
-        serializer = CategorySerializer(category, data = request.data)
-        serializer.is_valid(raise_exception = True)
-        serializer.save()
-        return Response(serializer.data)
-
-    def partial_update(self, request, pk):
-        category = Category.objects.get(pk = pk)
-        serializer = CategorySerializer(category, data = request.data, partial=True)
-        serializer.is_valid(raise_exception = True)
-        serializer.save()
-        return Response(serializer.data)
-
-    def destroy(self, request, pk):
-        category = Category.objects.get(pk=pk)
-        items = OrderItem.object.filter(menu__category = category).counts
+    def destroy(self, request, *args, **kwargs):
+        category = self.get_object()
+        items = OrderItem.objects.filter(menu__category = category).count()
         if items > 0:
-            return Response({"message": "This category can not be deleted. Being referred to menu that exists in Order."})
-        category.delete()
-        return Response({"message": "Data has been deleted."})
+            return Response({"message": "This categtory can not be deleted. Being referred to menu that exists in Order."})
+        return super().destroy(request, *args, **kwargs)
+
+
+# # ViewSet
+# from rest_framework.viewsets import ViewSet
+
+# class CategoryViewSet(ViewSet):
+#     def list(self, request):
+#         queryset = Category.objects.all()
+#         serializer = CategorySerializer(queryset, many=True)
+#         return Response(serializer.data)
+
+#     def create(self, request):
+#         serializer = CategorySerializer(data = request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data)
+
+#     def retrieve(self, request, pk):
+#         category = Category.objects.get(pk=pk)
+#         serializer = CategorySerializer(category)
+#         return Response(serializer.data)
+
+#     def update(self, request, pk):
+#         category = Category.objects.get(pk = pk)
+#         serializer = CategorySerializer(category, data = request.data)
+#         serializer.is_valid(raise_exception = True)
+#         serializer.save()
+#         return Response(serializer.data)
+
+#     def partial_update(self, request, pk):
+#         category = Category.objects.get(pk = pk)
+#         serializer = CategorySerializer(category, data = request.data, partial=True)
+#         serializer.is_valid(raise_exception = True)
+#         serializer.save()
+#         return Response(serializer.data)
+
+#     def destroy(self, request, pk):
+#         category = Category.objects.get(pk=pk)
+#         items = OrderItem.object.filter(menu__category = category).counts
+#         if items > 0:
+#             return Response({"message": "This category can not be deleted. Being referred to menu that exists in Order."})
+#         category.delete()
+#         return Response({"message": "Data has been deleted."})
 
 # # mixins with genericapiview
 # # ListModelMixin
