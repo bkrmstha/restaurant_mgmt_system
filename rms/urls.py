@@ -1,14 +1,19 @@
 from django.urls import path
+from rest_framework import routers
 from .views import CategoryViewSet
 # from .views import CategoryMixin, CategoryDetailMixin
 # from .views import CategoryGenericView, CategoryDetail
 # from .views import CategoryView, CategoryDetailView
 # from .views import category, category_detail
 
+#routers: automatic URL define garne vayo, viewset ma matra use huncha
+router = routers.SimpleRouter()
+router.register(r'category', CategoryViewSet, basename = 'category')
+
 urlpatterns =  [
-    # viewset
-    path('category/', CategoryViewSet.as_view({'get':'list', 'post': 'create'})),
-    path('category/<pk>/', CategoryViewSet.as_view({'get':'retrieve', 'put':'update', 'patch':'partial_update', 'delete':'destroy'})),
+    # # viewset
+    # path('category/', CategoryViewSet.as_view({'get':'list', 'post': 'create'})),
+    # path('category/<pk>/', CategoryViewSet.as_view({'get':'retrieve', 'put':'update', 'patch':'partial_update', 'delete':'destroy'})),
 
     # # mixin
     # path('category/', CategoryMixin.as_view()),
@@ -25,4 +30,4 @@ urlpatterns =  [
     # # function based api path
     # path('category/', category),
     # path('category/<id>/', category_detail),
-]
+] + router.urls
